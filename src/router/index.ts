@@ -30,6 +30,11 @@ const router = createRouter({
       name: 'scenario-result',
       component: () => import('../views/ScenarioResultView.vue'),
       props: true
+    },
+    {
+      path: '/history',
+      name: 'history',
+      component: () => import('../views/HistoryView.vue')
     }
   ]
 })

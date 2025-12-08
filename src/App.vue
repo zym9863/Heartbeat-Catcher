@@ -5,8 +5,19 @@ import { RouterView } from 'vue-router'
 <template>
   <div class="app-container">
     <header class="app-header">
-      <div class="logo" @click="$router.push('/')">
-        <span class="logo-text">心动捕手</span>
+      <div class="header-content">
+        <div class="logo" @click="$router.push('/')">
+          <span class="logo-text">心动捕手</span>
+        </div>
+
+        <nav class="nav-menu">
+          <a
+            :class="['nav-link', { 'active': $route.name === 'history' }]"
+            @click="$router.push('/history')"
+          >
+            成长档案
+          </a>
+        </nav>
       </div>
     </header>
     
@@ -66,9 +77,53 @@ body {
   border-bottom: 1px solid rgba(0, 0, 0, 0.03);
 }
 
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
 .logo {
   cursor: pointer;
   display: inline-block;
+}
+
+.nav-menu {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-link {
+  position: relative;
+  color: var(--text-color);
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  transition: var(--transition);
+
+  &:hover {
+    color: var(--primary-color);
+    background-color: rgba(92, 108, 255, 0.05);
+  }
+
+  &.active {
+    color: var(--primary-color);
+    background-color: rgba(92, 108, 255, 0.1);
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -0.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 3px;
+      background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+      border-radius: 2px;
+    }
+  }
 }
 
 .logo-text {
